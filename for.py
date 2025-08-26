@@ -36,7 +36,7 @@ async def forward_to_dest(client, message: Message):
                     await client.send_media_group(
                         chat_id=DEST_CHANNEL,
                         media=[
-                            msg.to_input_media() for msg in album_store[group_id]
+                            msg.as_input_media() for msg in album_store[group_id]
                         ]
                     )
                 except FloodWait as e:
@@ -45,7 +45,7 @@ async def forward_to_dest(client, message: Message):
                     await client.send_media_group(
                         chat_id=DEST_CHANNEL,
                         media=[
-                            msg.to_input_media() for msg in album_store[group_id]
+                            msg.as_input_media() for msg in album_store[group_id]
                         ]
                     )
                 except Exception as e:
